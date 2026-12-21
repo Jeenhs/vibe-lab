@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>달빛 다방 | 동네 카페</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <style>
     :root {
       --bg: #faf6f0;
@@ -44,9 +45,11 @@
       min-height: 78vh;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       text-align: center; padding: 80px 6vw;
+      /* 원두 사진 위에 어두운 막을 깔아 흰 글씨가 잘 읽히게 */
       background:
-        radial-gradient(circle at 78% 22%, rgba(255, 236, 190, .35) 0 70px, transparent 71px),
-        linear-gradient(160deg, #2f2a3a 0%, var(--night) 60%, #3b2c24 100%);
+        linear-gradient(rgba(25, 16, 10, .55), rgba(25, 16, 10, .7)),
+        url("img/coffe.jpg") center / cover no-repeat,
+        #3b2c24;
       color: #fdf8f1;
     }
     .hero p.eyebrow { color: #e8c9a0; font-size: .95rem; letter-spacing: .2em; margin-bottom: 16px; }
