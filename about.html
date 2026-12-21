@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · 진휘성</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-900: #0a1628;
+      --navy-800: #0f2040;
+      --navy-700: #16305c;
+      --navy-600: #1e3f7a;
+      --navy-400: #4a6fb5;
+      --navy-200: #b8c8e8;
+      --navy-100: #e3eaf7;
+      --accent: #f2c94c;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--navy-900);
+      color: var(--navy-100);
+      min-height: 100vh;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* 배경 장식 */
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-glow.one { width: 480px; height: 480px; background: var(--navy-600); top: -140px; left: -120px; }
+    .bg-glow.two { width: 400px; height: 400px; background: var(--navy-400); bottom: -160px; right: -100px; opacity: 0.25; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+    }
+
+    /* 프로필 카드 */
+    .hero {
+      background: linear-gradient(145deg, var(--navy-800), var(--navy-700));
+      border: 1px solid rgba(184, 200, 232, 0.12);
+      border-radius: 28px;
+      padding: 56px 48px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+      animation: rise 0.8s ease-out both;
+    }
+
+    .avatar {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-400), var(--navy-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--white);
+      border: 4px solid rgba(242, 201, 76, 0.85);
+      box-shadow: 0 0 0 10px rgba(74, 111, 181, 0.18);
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 18px 0 30px;
+    }
+    .tag {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(184, 200, 232, 0.1);
+      border: 1px solid rgba(184, 200, 232, 0.2);
+      font-size: 14px;
+      color: var(--navy-200);
+    }
+    .tag strong { color: var(--white); font-weight: 700; }
+
+    .intro {
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--navy-100);
+    }
+    .intro em {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* 섹션 */
+    section { margin-top: 64px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .section-title::before {
+      content: '';
+      width: 6px;
+      height: 26px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    /* 취미 카드 */
+    .hobbies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .hobby {
+      background: var(--navy-800);
+      border: 1px solid rgba(184, 200, 232, 0.1);
+      border-radius: 22px;
+      padding: 34px 28px;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+      animation: rise 0.8s ease-out both;
+    }
+    .hobby:nth-child(1) { animation-delay: 0.15s; }
+    .hobby:nth-child(2) { animation-delay: 0.3s; }
+    .hobby:nth-child(3) { animation-delay: 0.45s; }
+
+    .hobby:hover {
+      transform: translateY(-8px);
+      border-color: rgba(242, 201, 76, 0.5);
+      background: var(--navy-700);
+    }
+
+    .hobby .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy-600), var(--navy-400));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .hobby h3 {
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .hobby p {
+      font-size: 15px;
+      color: var(--navy-200);
+      font-weight: 300;
+    }
+
+    /* 한 줄 문구 */
+    .quote {
+      margin-top: 64px;
+      padding: 36px 40px;
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(90deg, rgba(30, 63, 122, 0.45), transparent);
+      border-radius: 0 18px 18px 0;
+      font-size: 19px;
+      color: var(--white);
+      font-weight: 300;
+    }
+    .quote span {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--navy-200);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 72px;
+      font-size: 13px;
+      color: var(--navy-400);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding-top: 48px; }
+      .hero { padding: 44px 24px; }
+      h1 { font-size: 34px; }
+      .quote { padding: 28px 24px; font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow one"></div>
+  <div class="bg-glow two"></div>
+
+  <main class="container">
+    <!-- 프로필 -->
+    <header class="hero">
+      <div class="avatar">휘성</div>
+      <p class="eyebrow">About Me</p>
+      <h1>진휘성</h1>
+      <div class="tags">
+        <span class="tag">나이 <strong>28세</strong></span>
+        <span class="tag">🎬 영화 덕후</span>
+        <span class="tag">✈️ 여행자</span>
+      </div>
+      <p class="intro">
+        안녕하세요! 저는 <em>새로운 경험</em>에서 영감을 얻는 진휘성입니다.<br>
+        스크린 속 이야기와 무대 위의 열정, 그리고 낯선 곳의 풍경을 사랑해요.
+        일상 속 작은 순간에도 의미를 찾으며, 매일 조금씩 더 나은 사람이 되기 위해 노력하고 있습니다.
+      </p>
+    </header>
+
+    <!-- 취미 -->
+    <section>
+      <h2 class="section-title">좋아하는 취미</h2>
+      <div class="hobbies">
+        <article class="hobby">
+          <div class="icon">🎬</div>
+          <h3>영화보기</h3>
+          <p>장르를 가리지 않고 다양한 영화를 즐겨요. 좋은 영화 한 편은 오래도록 마음에 남는 대화 상대가 되어 줍니다.</p>
+        </article>
+        <article class="hobby">
+          <div class="icon">🎭</div>
+          <h3>공연보기</h3>
+          <p>뮤지컬, 연극, 콘서트까지! 무대 위에서만 느낄 수 있는 생생한 에너지와 감동을 좋아합니다.</p>
+        </article>
+        <article class="hobby">
+          <div class="icon">✈️</div>
+          <h3>여행하기</h3>
+          <p>새로운 도시의 골목을 걷고, 처음 보는 풍경을 마주하는 순간이 가장 설레요. 여행은 저를 넓혀 주는 시간입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 한 줄 -->
+    <blockquote class="quote">
+      "보고, 듣고, 떠나는 모든 순간이 나를 만든다."
+      <span>— 진휘성</span>
+    </blockquote>
+
+    <footer>© 2026 진휘성 · Made with 💙</footer>
+  </main>
+</body>
+</html>

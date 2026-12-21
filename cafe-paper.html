@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>달빛 다방 | 동네 카페</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #555555;
+      --rule: #111111;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Nanum Myeongjo", "AppleMyungjo", "Batang", Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      max-width: 1100px; margin: 0 auto; padding: 0 4vw;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 헤더: 신문 제호 */
+    header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: 28px 0 12px;
+      border-bottom: 4px double var(--rule);
+    }
+    .logo {
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900;
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    nav { display: flex; gap: 0; font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; }
+    nav a {
+      font-size: .82rem; font-weight: 700; letter-spacing: .1em;
+      padding: 0 14px; border-left: 1px solid var(--rule);
+    }
+    nav a:first-child { border-left: none; }
+    nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* 히어로: 1면 헤드라인 */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--rule);
+      text-align: center;
+    }
+    .hero p.eyebrow {
+      font-family: -apple-system, "Apple SD Gothic Neo", sans-serif;
+      font-size: .78rem; letter-spacing: .35em; font-weight: 700;
+      padding: 6px 0; margin-bottom: 28px;
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-weight: 900; line-height: 1.2; letter-spacing: -0.04em;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 28px;
+      border: 2px solid var(--ink);
+      background: var(--ink); color: #fff;
+      font-family: -apple-system, "Apple SD Gothic Neo", sans-serif;
+      font-weight: 700; letter-spacing: .1em; font-size: .9rem;
+      transition: background .2s, color .2s;
+    }
+    .btn:hover { background: #fff; color: var(--ink); }
+
+    /* 오늘의 추천: 박스 기사 */
+    .pick {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 32px 0;
+      border-bottom: 4px double var(--rule);
+    }
+    .btn-outline {
+      font-family: -apple-system, "Apple SD Gothic Neo", sans-serif;
+      font-weight: 700; letter-spacing: .1em; font-size: .9rem; cursor: pointer;
+      padding: 10px 26px;
+      background: #fff; color: var(--ink);
+      border: 2px solid var(--ink);
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-outline:hover { background: var(--ink); color: #fff; }
+    .btn-outline:active { transform: translateY(-6px); }
+    .btn-outline.hop { animation: hop .4s ease; }
+    @keyframes hop {
+      0%   { transform: translateY(0); }
+      40%  { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    .pick-result {
+      min-height: 1.8em; margin-top: 16px;
+      font-size: 1.35rem; font-weight: 800; font-style: italic;
+    }
+    .pick-result.show { animation: pop .35s ease; }
+    @keyframes pop {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* 공통 섹션 */
+    section.block { padding: 48px 0; border-bottom: 1px solid var(--rule); }
+    .section-title {
+      font-size: 1.7rem; font-weight: 900; letter-spacing: -0.02em;
+      padding-bottom: 6px; margin-bottom: 4px;
+      border-bottom: 3px solid var(--rule);
+    }
+    .section-sub {
+      color: var(--muted); font-style: italic; font-size: .95rem;
+      margin-bottom: 28px;
+    }
+
+    /* 메뉴: 단(column) 나눔 */
+    .menu-grid {
+      display: grid; gap: 0;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      border-top: 1px solid var(--rule);
+    }
+    .card {
+      padding: 20px 18px;
+      border-right: 1px solid #bbb;
+      border-bottom: 1px solid #bbb;
+      display: flex; flex-direction: column; gap: 6px;
+      transition: background .2s;
+    }
+    .card:hover { background: #ededed; }
+    .card .emoji { font-size: 1.6rem; filter: grayscale(1); }
+    .card h3 { font-size: 1.25rem; font-weight: 900; }
+    .card p { color: var(--muted); font-size: .95rem; flex: 1; text-align: justify; }
+    .card .price {
+      font-family: -apple-system, "Apple SD Gothic Neo", sans-serif;
+      font-weight: 700; font-size: .95rem;
+      border-top: 1px dotted var(--ink); padding-top: 6px;
+    }
+
+    /* 소개: 칼럼 */
+    .story p {
+      font-size: 1.1rem; margin-bottom: 12px; max-width: 680px;
+    }
+    .story p:nth-of-type(2)::first-letter {
+      float: left; font-size: 3.2rem; line-height: .9; font-weight: 900;
+      padding: 4px 8px 0 0;
+    }
+
+    /* 오시는 길 */
+    .info { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .info div { padding: 4px 24px 4px 0; }
+    .info div + div { border-left: 1px solid var(--rule); padding-left: 24px; }
+    .info h3 {
+      font-family: -apple-system, "Apple SD Gothic Neo", sans-serif;
+      font-size: .85rem; letter-spacing: .15em; margin-bottom: 8px;
+    }
+
+    /* 푸터 */
+    footer {
+      text-align: center; padding: 28px 0 40px;
+      font-family: -apple-system, "Apple SD Gothic Neo", sans-serif;
+      font-size: .82rem; letter-spacing: .08em; color: var(--muted);
+      border-top: 3px solid var(--rule); margin-top: -1px;
+    }
+    footer a { color: var(--ink); font-weight: 700; text-decoration: underline; }
+
+    @media (max-width: 560px) {
+      header { flex-direction: column; align-items: center; gap: 12px; }
+      .info div + div { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">달빛 <span>다방</span></a>
+    <nav>
+      <a href="#menu">메뉴</a>
+      <a href="#about">소개</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">MOONLIGHT CAFÉ</p>
+    <h1>오늘도 천천히,<br>따뜻한 한 잔</h1>
+    <a href="#menu" class="btn">메뉴 보기</a>
+  </section>
+
+  <section class="pick">
+    <button type="button" class="btn-outline" id="pick-btn">오늘의 추천</button>
+    <p class="pick-result" id="pick-result" aria-live="polite"></p>
+  </section>
+
+  <section class="block" id="menu">
+    <h2 class="section-title">메뉴</h2>
+    <p class="section-sub">매일 아침 직접 내리고 굽습니다.</p>
+    <div class="menu-grid">
+      <article class="card">
+        <div class="emoji">☕</div>
+        <h3>달빛 라떼</h3>
+        <p>꿀을 살짝 더한 부드러운 시그니처 라떼</p>
+        <span class="price">5,500원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">🫖</div>
+        <h3>쌍화 밀크티</h3>
+        <p>쌍화차의 깊은 맛을 담은 다방식 밀크티</p>
+        <span class="price">6,000원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">🥃</div>
+        <h3>핸드드립</h3>
+        <p>그날 고른 원두를 한 잔씩 천천히 내려요</p>
+        <span class="price">6,500원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">🍮</div>
+        <h3>옛날 푸딩</h3>
+        <p>쌉쌀한 캐러멜이 올라간 탱글한 수제 푸딩</p>
+        <span class="price">4,500원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">✨</div>
+        <h3>별빛 라떼</h3>
+        <p>흑당 시럽과 반짝이는 크림을 올린 밤 한정 라떼</p>
+        <span class="price">5,500원</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="about-wrap">
+    <section class="block story" id="about">
+      <h2 class="section-title">소개</h2>
+      <p class="section-sub">달빛 다방 이야기</p>
+      <p>달빛 다방은 골목 끝 작은 2층에서 시작된 동네 카페예요.</p>
+      <p>바쁜 하루 속에서도 잠시 멈춰 쉬어갈 수 있는 자리를 만들고 싶었어요.</p>
+      <p>오래된 다방의 정겨움과 정성스러운 한 잔으로 여러분을 기다립니다.</p>
+    </section>
+  </div>
+
+  <section class="block" id="location">
+    <h2 class="section-title">오시는 길</h2>
+    <p class="section-sub">언제든 편하게 들러주세요.</p>
+    <div class="info">
+      <div>
+        <h3>📍 주소</h3>
+        <p>서울특별시 마포구 달빛로 12, 2층</p>
+      </div>
+      <div>
+        <h3>🕰️ 영업시간</h3>
+        <p>화 – 일 · 10:00 – 22:00<br>매주 월요일 휴무</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>전화 <a href="tel:02-123-4567">02-123-4567</a></p>
+    <p>© 2026 달빛 다방</p>
+  </footer>
+
+  <script>
+    // 메뉴 카드의 이름을 그대로 읽어오므로, 카드를 추가하면 추천에도 자동으로 포함됩니다.
+    const menuNames = [...document.querySelectorAll('#menu .card h3')].map(h => h.textContent.trim());
+    const result = document.getElementById('pick-result');
+    let last = null;
+
+    const pickBtn = document.getElementById('pick-btn');
+    pickBtn.addEventListener('click', () => {
+      // 누를 때마다 버튼이 위로 톡 올라갔다 내려오게
+      pickBtn.classList.remove('hop');
+      void pickBtn.offsetWidth;
+      pickBtn.classList.add('hop');
+
+      let name;
+      do {
+        name = menuNames[Math.floor(Math.random() * menuNames.length)];
+      } while (menuNames.length > 1 && name === last); // 같은 메뉴가 연달아 나오지 않게
+      last = name;
+
+      result.textContent = `오늘은 ${name} 어떠세요?`;
+      result.classList.remove('show');
+      void result.offsetWidth; // 애니메이션 다시 재생
+      result.classList.add('show');
+    });
+  </script>
+
+</body>
+</html>

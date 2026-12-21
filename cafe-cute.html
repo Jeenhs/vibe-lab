@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>달빛 다방 | 동네 카페</title>
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --ink: #5a4a5e;
+      --muted: #9a8aa0;
+      --pink: #ffb8d2;
+      --pink-dark: #ff8fb8;
+      --mint: #bff0e0;
+      --butter: #fff1b8;
+      --lavender: #e3d7ff;
+      --sky: #cfeaff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Jua", "BM JUA", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(#ffd9e8 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 헤더 */
+    header {
+      position: sticky; top: 12px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 12px 4vw 0; padding: 14px 28px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid var(--pink);
+      border-radius: 999px;
+      box-shadow: 0 6px 0 var(--pink);
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; }
+    .logo span { color: var(--pink-dark); }
+    .logo::before { content: "🌙 "; }
+    nav { display: flex; gap: 10px; }
+    nav a {
+      font-weight: 700; padding: 6px 14px; border-radius: 999px;
+      transition: background .2s, transform .2s;
+    }
+    nav a:nth-child(1):hover { background: var(--mint); }
+    nav a:nth-child(2):hover { background: var(--butter); }
+    nav a:nth-child(3):hover { background: var(--lavender); }
+    nav a:hover { transform: rotate(-4deg) scale(1.06); }
+
+    /* 히어로 */
+    .hero {
+      min-height: 72vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 80px 6vw;
+      margin: 28px 4vw 0; border-radius: 48px;
+      background: linear-gradient(135deg, var(--sky) 0%, var(--lavender) 50%, #ffd6e7 100%);
+      border: 3px solid #fff;
+      box-shadow: 0 12px 0 #f3d4ea;
+    }
+    .hero p.eyebrow {
+      display: inline-block; background: #fff; color: var(--pink-dark);
+      padding: 4px 16px; border-radius: 999px;
+      font-size: .9rem; letter-spacing: .15em; margin-bottom: 20px; font-weight: 800;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800; line-height: 1.35;
+      margin-bottom: 36px; color: #6b5470;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 36px; border-radius: 999px;
+      background: var(--pink-dark); color: #fff; font-weight: 800;
+      box-shadow: 0 6px 0 #e06e9a;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #e06e9a; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #e06e9a; }
+
+    /* 오늘의 추천 */
+    .pick {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 48px 6vw 20px;
+    }
+    .btn-outline {
+      font: inherit; font-weight: 800; cursor: pointer;
+      padding: 12px 30px; border-radius: 999px;
+      background: var(--butter); color: var(--ink);
+      border: 3px solid #f5d76e;
+      box-shadow: 0 5px 0 #f5d76e;
+      transition: background .2s, transform .2s;
+    }
+    .btn-outline::before { content: "🎀 "; }
+    .btn-outline:hover { background: #ffe88a; }
+    .btn-outline:active { transform: translateY(-6px); }
+    .btn-outline.hop { animation: hop .45s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes hop {
+      0%   { transform: translateY(0) scale(1); }
+      40%  { transform: translateY(-14px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .pick-result {
+      min-height: 1.8em; margin-top: 18px;
+      font-size: 1.3rem; font-weight: 800; color: var(--pink-dark);
+    }
+    .pick-result.show { animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.7); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* 공통 섹션 */
+    section.block { padding: 72px 6vw; max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      display: inline-block; font-size: 1.9rem; font-weight: 800; margin-bottom: 8px;
+      background: linear-gradient(transparent 60%, var(--butter) 60%);
+      padding: 0 6px;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 40px; }
+
+    /* 메뉴 */
+    .menu-grid {
+      display: grid; gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .card {
+      background: #fff; border-radius: 32px; padding: 28px 22px;
+      border: 3px solid var(--pink);
+      box-shadow: 0 6px 0 var(--pink);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .card:nth-child(5n+2) { border-color: #9fe3cc; box-shadow: 0 6px 0 #9fe3cc; }
+    .card:nth-child(5n+3) { border-color: #f5d76e; box-shadow: 0 6px 0 #f5d76e; }
+    .card:nth-child(5n+4) { border-color: #c9b6ff; box-shadow: 0 6px 0 #c9b6ff; }
+    .card:nth-child(5n+5) { border-color: #a8d8ff; box-shadow: 0 6px 0 #a8d8ff; }
+    .card:hover { transform: translateY(-6px) rotate(-1.5deg); background: #ffeef5; }
+    .card:nth-child(5n+2):hover { background: #e3f8f0; }
+    .card:nth-child(5n+3):hover { background: #fff6d6; }
+    .card:nth-child(5n+4):hover { background: #f0eaff; }
+    .card:nth-child(5n+5):hover { background: #e6f4ff; }
+    .card .emoji {
+      font-size: 2.2rem; width: 72px; height: 72px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--bg);
+    }
+    .card h3 { font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: .95rem; flex: 1; }
+    .card .price {
+      font-weight: 800; color: #fff; background: var(--pink-dark);
+      padding: 2px 14px; border-radius: 999px; font-size: 1rem;
+    }
+
+    /* 소개 */
+    .about-wrap {
+      margin: 0 4vw; border-radius: 48px;
+      background: var(--mint);
+      border: 3px dashed #fff;
+    }
+    .story p { font-size: 1.15rem; margin-bottom: 14px; max-width: 640px; }
+    .story .section-title { background: linear-gradient(transparent 60%, #fff 60%); }
+
+    /* 오시는 길 */
+    .info { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .info div {
+      background: #fff; border-radius: 32px; padding: 28px;
+      border: 3px solid var(--lavender); box-shadow: 0 6px 0 var(--lavender);
+    }
+    .info h3 { margin-bottom: 10px; color: #8f76d6; }
+
+    /* 푸터 */
+    footer {
+      margin: 0 4vw 24px; border-radius: 40px;
+      background: var(--pink); color: #fff;
+      text-align: center; padding: 36px 6vw; font-weight: 700;
+    }
+    footer a { color: #fff; text-decoration: underline wavy; }
+
+    @media (max-width: 560px) {
+      header { flex-direction: column; gap: 6px; border-radius: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">달빛 <span>다방</span></a>
+    <nav>
+      <a href="#menu">메뉴</a>
+      <a href="#about">소개</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">MOONLIGHT CAFÉ</p>
+    <h1>오늘도 천천히,<br>따뜻한 한 잔</h1>
+    <a href="#menu" class="btn">메뉴 보기</a>
+  </section>
+
+  <section class="pick">
+    <button type="button" class="btn-outline" id="pick-btn">오늘의 추천</button>
+    <p class="pick-result" id="pick-result" aria-live="polite"></p>
+  </section>
+
+  <section class="block" id="menu">
+    <h2 class="section-title">메뉴</h2>
+    <p class="section-sub">매일 아침 직접 내리고 굽습니다.</p>
+    <div class="menu-grid">
+      <article class="card">
+        <div class="emoji">☕</div>
+        <h3>달빛 라떼</h3>
+        <p>꿀을 살짝 더한 부드러운 시그니처 라떼</p>
+        <span class="price">5,500원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">🫖</div>
+        <h3>쌍화 밀크티</h3>
+        <p>쌍화차의 깊은 맛을 담은 다방식 밀크티</p>
+        <span class="price">6,000원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">🥃</div>
+        <h3>핸드드립</h3>
+        <p>그날 고른 원두를 한 잔씩 천천히 내려요</p>
+        <span class="price">6,500원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">🍮</div>
+        <h3>옛날 푸딩</h3>
+        <p>쌉쌀한 캐러멜이 올라간 탱글한 수제 푸딩</p>
+        <span class="price">4,500원</span>
+      </article>
+      <article class="card">
+        <div class="emoji">✨</div>
+        <h3>별빛 라떼</h3>
+        <p>흑당 시럽과 반짝이는 크림을 올린 밤 한정 라떼</p>
+        <span class="price">5,500원</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="about-wrap">
+    <section class="block story" id="about">
+      <h2 class="section-title">소개</h2>
+      <p class="section-sub">달빛 다방 이야기</p>
+      <p>달빛 다방은 골목 끝 작은 2층에서 시작된 동네 카페예요.</p>
+      <p>바쁜 하루 속에서도 잠시 멈춰 쉬어갈 수 있는 자리를 만들고 싶었어요.</p>
+      <p>오래된 다방의 정겨움과 정성스러운 한 잔으로 여러분을 기다립니다.</p>
+    </section>
+  </div>
+
+  <section class="block" id="location">
+    <h2 class="section-title">오시는 길</h2>
+    <p class="section-sub">언제든 편하게 들러주세요.</p>
+    <div class="info">
+      <div>
+        <h3>📍 주소</h3>
+        <p>서울특별시 마포구 달빛로 12, 2층</p>
+      </div>
+      <div>
+        <h3>🕰️ 영업시간</h3>
+        <p>화 – 일 · 10:00 – 22:00<br>매주 월요일 휴무</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>전화 <a href="tel:02-123-4567">02-123-4567</a></p>
+    <p>© 2026 달빛 다방</p>
+  </footer>
+
+  <script>
+    // 메뉴 카드의 이름을 그대로 읽어오므로, 카드를 추가하면 추천에도 자동으로 포함됩니다.
+    const menuNames = [...document.querySelectorAll('#menu .card h3')].map(h => h.textContent.trim());
+    const result = document.getElementById('pick-result');
+    let last = null;
+
+    const pickBtn = document.getElementById('pick-btn');
+    pickBtn.addEventListener('click', () => {
+      // 누를 때마다 버튼이 위로 톡 올라갔다 내려오게
+      pickBtn.classList.remove('hop');
+      void pickBtn.offsetWidth;
+      pickBtn.classList.add('hop');
+
+      let name;
+      do {
+        name = menuNames[Math.floor(Math.random() * menuNames.length)];
+      } while (menuNames.length > 1 && name === last); // 같은 메뉴가 연달아 나오지 않게
+      last = name;
+
+      result.textContent = `오늘은 ${name} 어떠세요?`;
+      result.classList.remove('show');
+      void result.offsetWidth; // 애니메이션 다시 재생
+      result.classList.add('show');
+    });
+  </script>
+
+</body>
+</html>

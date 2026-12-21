@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>웨딩 파티 초대장</title>
+  <style>
+    :root {
+      --sky: #a8d8ff;
+      --lilac: #c7b5ff;
+      --violet: #8b6fd6;
+      --deep: #4b3a7a;
+      --ink: #3a3156;
+      --glass: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.7);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #bfe6ff 0%, var(--sky) 18%, var(--lilac) 55%, #9d84e0 85%, var(--violet) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* 떠다니는 빛 방울 */
+    .dream { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(40px); opacity: .55;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .orb.a { width: 340px; height: 340px; background: #ffffff; top: -80px; left: -60px; }
+    .orb.b { width: 280px; height: 280px; background: #ffd6f5; top: 40%; right: -80px; animation-duration: 22s; }
+    .orb.c { width: 380px; height: 380px; background: #b9f0ff; bottom: -120px; left: 20%; animation-duration: 26s; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, -30px) scale(1.12); }
+    }
+    .sparkle {
+      position: absolute; color: #fff; opacity: 0;
+      text-shadow: 0 0 8px rgba(255,255,255,.9);
+      animation: twinkle 4s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(.6); }
+      50%      { opacity: .9; transform: scale(1); }
+    }
+
+    main, header, footer { position: relative; z-index: 1; }
+
+    /* 헤더 */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 6vw;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .logo { font-family: "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 1.2rem; font-weight: 700; letter-spacing: .05em; }
+    .dday {
+      font-weight: 800; font-size: 1rem; letter-spacing: .04em;
+      padding: 6px 16px; border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(90deg, #7cc4ff, var(--violet));
+      box-shadow: 0 4px 14px rgba(139, 111, 214, .35);
+    }
+
+    /* 히어로 */
+    .hero {
+      min-height: 86vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 80px 6vw;
+    }
+    .hero .eyebrow { letter-spacing: .4em; font-size: .85rem; color: var(--deep); opacity: .8; margin-bottom: 20px; }
+    .hero h1 {
+      font-family: "Nanum Myeongjo", "AppleMyungjo", serif;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      line-height: 1.45; font-weight: 700; color: #fff;
+      text-shadow: 0 4px 30px rgba(75, 58, 122, .45);
+    }
+    .hero .sub { margin-top: 24px; font-size: 1.05rem; color: var(--deep); }
+    .scroll-hint { margin-top: 48px; font-size: 1.6rem; color: #fff; animation: float 2.4s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(8px); } }
+
+    /* 공통 섹션 */
+    section.block { max-width: 720px; margin: 0 auto 40px; padding: 0 6vw; }
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 40px 36px;
+      box-shadow: 0 10px 40px rgba(75, 58, 122, .15);
+      text-align: center;
+    }
+    .glass h2 {
+      font-family: "Nanum Myeongjo", "AppleMyungjo", serif;
+      font-size: 1.6rem; margin-bottom: 24px; color: var(--deep);
+    }
+    .glass h2::before, .glass h2::after { content: " ✦ "; color: var(--violet); font-size: .9rem; vertical-align: middle; }
+
+    /* 날짜 · 장소 */
+    .when-where { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .when-where div { background: rgba(255,255,255,.55); border-radius: 20px; padding: 22px; }
+    .when-where .label { font-size: .85rem; letter-spacing: .2em; color: var(--violet); font-weight: 700; }
+    .when-where .value { font-size: 1.15rem; font-weight: 700; margin-top: 6px; }
+    .when-where .note { font-size: .92rem; opacity: .75; }
+
+    /* 준비물 */
+    .bring { list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .bring li {
+      background: rgba(255,255,255,.55); border-radius: 20px; padding: 20px 14px;
+      transition: transform .25s, background .25s;
+    }
+    .bring li:hover { transform: translateY(-4px); background: rgba(255,255,255,.8); }
+    .bring .icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+
+    /* 참석 여부 */
+    .rsvp-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .rsvp-buttons button {
+      font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+      padding: 14px 38px; border-radius: 999px;
+      border: 2px solid #fff;
+      transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+    }
+    .rsvp-buttons button:hover { transform: translateY(-3px); }
+    #yes { background: linear-gradient(90deg, #7cc4ff, var(--violet)); color: #fff; }
+    #no  { background: rgba(255,255,255,.6); color: var(--deep); }
+    .rsvp-buttons button.chosen { box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 8px 24px rgba(75,58,122,.35); }
+    .rsvp-buttons button.dim { opacity: .5; }
+    .rsvp-msg { min-height: 1.8em; margin-top: 22px; font-size: 1.1rem; font-weight: 600; color: var(--deep); }
+    .rsvp-msg.show { animation: pop .4s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    footer { text-align: center; padding: 40px 6vw 56px; color: #fff; font-size: .92rem; }
+
+    @media (max-width: 520px) {
+      .glass { padding: 32px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dream" id="dream">
+    <div class="orb a"></div>
+    <div class="orb b"></div>
+    <div class="orb c"></div>
+  </div>
+
+  <header>
+    <span class="logo">Wedding Party</span>
+    <span class="dday" id="dday">D-?</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">INVITATION</p>
+      <h1><span class="couple-name">○○</span>의 웨딩 파티에<br>초대합니다</h1>
+      <p class="sub">우리의 새로운 시작을 함께 축하해 주세요</p>
+      <div class="scroll-hint">↓</div>
+    </section>
+
+    <section class="block">
+      <div class="glass">
+        <h2>날짜 · 장소</h2>
+        <div class="when-where">
+          <div>
+            <p class="label">DATE</p>
+            <p class="value" id="date-text"></p>
+            <p class="note" id="time-text"></p>
+          </div>
+          <div>
+            <p class="label">PLACE</p>
+            <p class="value" id="place-text"></p>
+            <p class="note" id="address-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="glass">
+        <h2>준비물</h2>
+        <ul class="bring">
+          <li><span class="icon">👗</span>파스텔톤 옷차림</li>
+          <li><span class="icon">💌</span>축하 한마디</li>
+          <li><span class="icon">📸</span>사진 찍을 마음</li>
+          <li><span class="icon">😊</span>환한 웃음</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="glass">
+        <h2>참석 여부</h2>
+        <div class="rsvp-buttons">
+          <button type="button" id="yes">갈게요</button>
+          <button type="button" id="no">못 가요</button>
+        </div>
+        <p class="rsvp-msg" id="rsvp-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>with love ♡</p>
+  </footer>
+
+  <script>
+    // ✏️ 행사 정보는 여기만 바꾸면 페이지 전체에 반영됩니다.
+    const EVENT = {
+      name: '○○',
+      date: '2026-12-28',   // YYYY-MM-DD
+      time: '오후 6시',
+      place: '구름정원 루프탑',
+      address: '서울특별시 ○○구 ○○로 00',
+    };
+
+    // 정보 채우기
+    document.querySelectorAll('.couple-name').forEach(el => el.textContent = EVENT.name);
+    const [y, m, d] = EVENT.date.split('-').map(Number);
+    const eventDay = new Date(y, m - 1, d);
+    const weekday = ['일', '월', '화', '수', '목', '금', '토'][eventDay.getDay()];
+    document.getElementById('date-text').textContent = `${y}년 ${m}월 ${d}일 (${weekday})`;
+    document.getElementById('time-text').textContent = EVENT.time;
+    document.getElementById('place-text').textContent = EVENT.place;
+    document.getElementById('address-text').textContent = EVENT.address;
+
+    // D-day 계산 (날짜 단위로 비교)
+    const today = new Date();
+    const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const diff = Math.round((eventDay - todayMidnight) / 86400000);
+    document.getElementById('dday').textContent =
+      diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : `D+${-diff}`;
+
+    // 참석 여부 (이 브라우저에 선택을 기억)
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const msg = document.getElementById('rsvp-msg');
+    const MESSAGES = {
+      yes: '꼭 와 주셔서 고마워요! 그날 만나요 💜',
+      no: '아쉽지만 마음만으로도 충분히 고마워요 🌙',
+    };
+
+    function choose(answer, animate = true) {
+      yes.classList.toggle('chosen', answer === 'yes');
+      no.classList.toggle('chosen', answer === 'no');
+      yes.classList.toggle('dim', answer === 'no');
+      no.classList.toggle('dim', answer === 'yes');
+      msg.textContent = MESSAGES[answer];
+      if (animate) {
+        msg.classList.remove('show');
+        void msg.offsetWidth;
+        msg.classList.add('show');
+      }
+      try { localStorage.setItem('wedding-rsvp', answer); } catch (e) {}
+    }
+    yes.addEventListener('click', () => choose('yes'));
+    no.addEventListener('click', () => choose('no'));
+    try {
+      const saved = localStorage.getItem('wedding-rsvp');
+      if (saved === 'yes' || saved === 'no') choose(saved, false);
+    } catch (e) {}
+
+    // 반짝이 뿌리기
+    const dream = document.getElementById('dream');
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.textContent = Math.random() < .5 ? '✦' : '·';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.fontSize = (8 + Math.random() * 14) + 'px';
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      s.style.animationDuration = (3 + Math.random() * 3) + 's';
+      dream.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>
